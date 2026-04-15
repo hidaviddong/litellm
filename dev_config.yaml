@@ -3,6 +3,13 @@ model_list:
     litellm_params:
       model: gemini/gemini-3.1-flash-lite-preview
       api_key: os.environ/GEMINI_API_KEY
+
+  - model_name: wan2.7-image
+    litellm_params:
+      model: dashscope/wan2.7-image
+      api_key: os.environ/DASHSCOPE_API_KEY # the default api base is intl
+      api_base: https://dashscope-intl.aliyuncs.com
+      
   - model_name: wan2.7-image-pro
     litellm_params:
       model: dashscope/wan2.7-image-pro
