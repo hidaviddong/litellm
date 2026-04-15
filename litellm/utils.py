@@ -3061,6 +3061,16 @@ def get_optional_params_image_gen(
         default_params=default_params,
         additional_drop_params=additional_drop_params,
     )
+    for k, v in passed_params.items():
+        if (
+            k not in default_params
+            and v is not None
+            and _should_drop_param(
+                k=k, additional_drop_params=additional_drop_params
+            )
+            is False
+        ):
+            non_default_params[k] = v
     optional_params: Dict[str, Any] = {}
 
     ## raise exception if non-default value passed for non-openai/azure embedding calls
