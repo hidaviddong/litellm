@@ -214,7 +214,24 @@ class DashscopeImageGenerationConfig(BaseImageGenerationConfig):
                 status_code=raw_response.status_code,
                 headers=raw_response.headers,
             )
-        
+
+        if raw_response.status_code >= 400:
+            error_code = (
+                response_data.get("code", "DashScopeError")
+                if isinstance(response_data, dict)
+                else "DashScopeError"
+            )
+            error_message = (
+                response_data.get("message", raw_response.text)
+                if isinstance(response_data, dict)
+                else raw_response.text
+            )
+            raise self.get_error_class(
+                error_message=f"{error_code}: {error_message}",
+                status_code=raw_response.status_code,
+                headers=raw_response.headers,
+            )
+
         if not model_response.data:
             model_response.data = []
 
