@@ -9837,7 +9837,7 @@
         "supports_reasoning": true,
         "supports_tool_choice": true
     },
-    "dashscope/wan2.7-image": {
+    "wan2.7-image": {
         "litellm_provider": "dashscope",
         "mode": "image_generation",
         "output_cost_per_image": 0.03,
@@ -9846,7 +9846,7 @@
             "/api/v1/services/aigc/multimodal-generation/generation"
         ]
     },
-    "dashscope/wan2.7-image-pro": {
+    "wan2.7-image-pro": {
         "litellm_provider": "dashscope",
         "mode": "image_generation",
         "output_cost_per_image": 0.075,
